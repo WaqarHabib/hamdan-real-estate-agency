@@ -558,7 +558,7 @@ document.addEventListener('mouseover',function(e){
  var t=e.target;
  var card=t.closest? t.closest(CARD):null;
  var link=t.closest? t.closest(SEL):null;
- if(card && !link){lab.textContent='View';ring.classList.add('is-label');ring.classList.remove('is-link');}
+ if(card && !link){lab.textContent='';ring.classList.add('is-label');ring.classList.remove('is-link');}
  else if(link){lab.textContent='';ring.classList.add('is-link');ring.classList.remove('is-label');}
  else{lab.textContent='';ring.classList.remove('is-link');ring.classList.remove('is-label');}
 },{passive:true});
