@@ -304,6 +304,20 @@ html{scroll-behavior:auto}
 #plots{padding-top:2rem}#plots h2{font-size:clamp(2rem,4.2vw,3.2rem);margin-bottom:.6rem}#plots .lead{font-size:1rem}#plots .plot:first-child .reveal,#plots .plot:first-child.reveal{opacity:1;transform:none}
 #plots .plots{margin-top:1.2rem;gap:2.6rem}
 @media(max-width:720px){.hero{padding-top:4.7rem;padding-bottom:1.8rem}.hero .stats{grid-template-columns:repeat(4,1fr);margin-top:2rem}.hero .stat{padding:.8rem .3rem .95rem 0}.hero .stat+.stat{padding-left:.55rem}.hero .stat b{font-size:.95rem}.hero .stat span{font-size:.5rem;letter-spacing:.1em;line-height:1.55}.hero h1{font-size:2.3rem}.hero .eyebrow{font-size:.58rem;letter-spacing:.22em;line-height:1.6}.hero-urdu{font-size:1.5rem;margin-top:.5rem;white-space:nowrap}.hero-calls{flex-direction:column;align-items:center;margin-top:1.5rem}.hero-calls .call-btn{flex:none;width:min(280px,100%);min-height:50px;padding:.5rem .9rem}#plots{padding-top:1.8rem}}
+
+/* custom cursor */
+@media(hover:hover) and (pointer:fine){
+body.cur-on,body.cur-on a,body.cur-on button,body.cur-on input,body.cur-on select,body.cur-on textarea,body.cur-on label,body.cur-on summary{cursor:none}
+.cur-dot,.cur-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;opacity:0;will-change:transform}
+.cur-dot{width:6px;height:6px;background:var(--gold2,#e8c476);box-shadow:0 0 10px rgba(217,164,65,.8)}
+.cur-ring{width:36px;height:36px;border:1.5px solid rgba(217,164,65,.85);display:grid;place-items:center;transition:width .35s cubic-bezier(.22,1,.36,1),height .35s cubic-bezier(.22,1,.36,1),background .35s,border-color .35s}
+.cur-ring span{font-size:.52rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink,#07130c);opacity:0;transition:opacity .25s;white-space:nowrap}
+.cur-ring.is-link{width:56px;height:56px;background:rgba(217,164,65,.14)}
+.cur-ring.is-label{width:74px;height:74px;background:linear-gradient(135deg,var(--gold2,#e8c476),var(--gold,#d9a441));border-color:transparent}
+.cur-ring.is-label span{opacity:1}
+.cur-ring.is-down{width:28px;height:28px}
+}
+@media(prefers-reduced-motion:reduce){.cur-dot,.cur-ring{display:none!important}}
 </style>
 </head>
 <body>
@@ -599,6 +613,42 @@ if(phone)lines.push('My number is '+phone+'.');
 lines.push('Please share availability and details. Thank you.');
 window.open('https://wa.me/'+num+'?text='+encodeURIComponent(lines.join('\n')),'_blank');
 });}
+})();
+</script>
+
+<script>
+(function(){
+if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var dot=document.createElement('div');dot.className='cur-dot';dot.setAttribute('aria-hidden','true');
+var ring=document.createElement('div');ring.className='cur-ring';ring.setAttribute('aria-hidden','true');
+var lab=document.createElement('span');ring.appendChild(lab);
+document.body.appendChild(dot);document.body.appendChild(ring);
+document.body.classList.add('cur-on');
+var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my,shown=false;
+addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;
+ if(!shown){shown=true;rx=mx;ry=my;dot.style.opacity='1';ring.style.opacity='1';}
+ dot.style.transform='translate('+(mx-3)+'px,'+(my-3)+'px)';
+},{passive:true});
+document.addEventListener('mouseleave',function(){dot.style.opacity='0';ring.style.opacity='0';shown=false;});
+addEventListener('mousedown',function(){ring.classList.add('is-down');});
+addEventListener('mouseup',function(){ring.classList.remove('is-down');});
+var SEL='a,button,summary,input,select,textarea,label,[role="button"]';
+var CARD='.plot,.person,.service,figure';
+document.addEventListener('mouseover',function(e){
+ var t=e.target;
+ var card=t.closest? t.closest(CARD):null;
+ var link=t.closest? t.closest(SEL):null;
+ if(card && !link){lab.textContent='View';ring.classList.add('is-label');ring.classList.remove('is-link');}
+ else if(link){lab.textContent='';ring.classList.add('is-link');ring.classList.remove('is-label');}
+ else{lab.textContent='';ring.classList.remove('is-link');ring.classList.remove('is-label');}
+},{passive:true});
+(function loop(){
+ rx+=(mx-rx)*.16; ry+=(my-ry)*.16;
+ var w=ring.offsetWidth;
+ ring.style.transform='translate('+(rx-w/2)+'px,'+(ry-w/2)+'px)';
+ requestAnimationFrame(loop);
+})();
 })();
 </script>
 </body>
