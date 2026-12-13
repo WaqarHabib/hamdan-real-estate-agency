@@ -16,11 +16,12 @@
 <link rel="preload" as="image" href="assets/colony-boulevard-dusk.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=DM+Sans:wght@400;500;700&family=Noto+Nastaliq+Urdu:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"RealEstateAgent","name":"Hamdan Real Estate Agency","description":"Residential plots in Judge Colony and Professor Block, Peshawar. Licence No. 5837.","address":{"@type":"PostalAddress","streetAddress":"Aitzaz Hasan Shaheed Road, Regi Lalma","addressLocality":"Peshawar","addressCountry":"PK"},"telephone":["+92-336-4243243","+92-305-1111589"],"email":"ahmadtalha1993@gmail.com","url":"https://hamdanrealestate.com/contact"}
 </script>
 <style>
+@font-face{font-family:"AlQalam Amjad Alvi";src:url("assets/alqalam-amjad-alvi.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 :root{color-scheme:dark;--ink:#06150d;--ink2:#0a1f13;--ink3:#10291a;--paper:#f2eee3;--paper2:#faf7ef;--text:#f2eee3;--muted:#b3ab97;--muted-d:#55604f;--gold:#d9a441;--gold2:#e9c26a;--brass:#c6a15b;--green:#17663a;--wa:#1faa55;--line:rgba(242,238,227,.15);--line-d:rgba(10,31,19,.14);--display:"Fraunces",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;--pad:clamp(1.25rem,5vw,4.5rem);--section:clamp(4.5rem,10vw,9rem);--ease:cubic-bezier(.2,.72,.2,1);--radius:18px}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--ink)}
@@ -45,19 +46,20 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--gold2)}
 /* nav */
 .nav{position:fixed;inset:0 0 auto;z-index:80;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
 .nav.scrolled{background:rgba(6,21,13,.9);backdrop-filter:blur(16px);border-bottom-color:var(--line)}
-.nav__in{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:72px}
-.brand{display:flex;align-items:center;gap:.7rem;min-width:0}
+.nav__in{display:flex;align-items:center;justify-content:space-between;gap:.75rem;height:72px}
+.brand{display:flex;align-items:center;gap:.6rem;min-width:0;flex:1 1 auto;overflow:hidden}.brand>span{min-width:0;overflow:hidden}
 .brand img{width:46px;height:34px;object-fit:contain;flex:none}
-.brand b{font-family:var(--display);font-weight:560;font-size:1rem;line-height:1.1;display:block;white-space:nowrap}
-.brand small{font-size:.56rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--gold2)}
+.brand b{font-family:var(--display);font-weight:560;font-size:clamp(.84rem,4.1vw,1rem);line-height:1.15;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{font-size:.52rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav-links{display:none;gap:2.2rem}
 .nav-links a{font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;position:relative;padding:.5rem 0}
 .nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
 .nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
 .nav-cta{display:none;border:1px solid rgba(242,238,227,.4);padding:.7rem 1.25rem;border-radius:999px;font-size:.8rem;font-weight:700;transition:.3s}
 .nav-cta:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
-.burger{width:48px;height:48px;flex:none;border:1px solid rgba(242,238,227,.4);border-radius:50%;background:rgba(6,21,13,.45);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.burger{width:44px;height:44px;flex:none;margin-left:auto;border:1px solid rgba(242,238,227,.4);border-radius:50%;background:rgba(6,21,13,.45);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .burger span{display:block;width:20px;height:2px;background:var(--text)}
+@media(max-width:430px){.brand img{width:38px;height:28px}.nav__in{height:64px}}
 @media(min-width:1024px){.nav-links{display:flex}.nav-cta{display:inline-flex}.burger{display:none}.brand b{font-size:1.08rem}}
 /* drawer */
 .drawer-overlay{position:fixed;inset:0;background:rgba(2,7,4,.66);backdrop-filter:blur(3px);z-index:95;opacity:0;pointer-events:none;transition:opacity .35s}
@@ -82,17 +84,17 @@ body.menu-open{overflow:hidden}
 .btn-ghost:hover{background:rgba(242,238,227,.1)}
 .light .btn-ghost{border-color:rgba(10,31,19,.35);color:#122016}
 .light .btn-ghost:hover{background:rgba(10,31,19,.06)}
-.call-grid{display:grid;gap:.75rem;width:min(680px,100%)}
+.call-grid{display:grid;gap:.65rem;width:min(640px,100%)}
 @media(min-width:720px){.call-grid{grid-template-columns:1fr 1fr}}
-.call-btn{display:flex;align-items:center;gap:1rem;min-height:76px;padding:1rem 1.25rem;border-radius:16px;transition:transform .3s;box-shadow:0 18px 42px rgba(0,0,0,.38)}
+.call-btn{display:flex;align-items:center;gap:.85rem;min-height:60px;padding:.72rem 1.05rem;border-radius:14px;transition:transform .3s,box-shadow .3s;box-shadow:0 10px 26px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.35)}
 .call-btn:hover{transform:translateY(-2px)}
-.call-btn svg{flex:none}
-.call-btn span{display:flex;flex-direction:column;line-height:1.3;min-width:0}
-.call-btn small{font-size:.64rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;opacity:.78}
-.call-btn b{font-size:1.06rem;white-space:nowrap}
-.call-btn i{font-style:normal;opacity:.88;font-size:.92rem;letter-spacing:.04em}
-.call-btn--gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--ink)}
-.call-btn--green{background:linear-gradient(135deg,#1d7a43,#0f4a27);color:#fff;border:1px solid rgba(255,255,255,.22)}
+.call-btn svg{flex:none;width:36px;height:36px;padding:9px;box-sizing:border-box;border-radius:50%;background:rgba(6,21,13,.14)}
+.call-btn span{display:flex;flex-direction:column;line-height:1.28;min-width:0;flex:1}
+.call-btn small{font-size:.58rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;opacity:.75}
+.call-btn b{font-size:.99rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.call-btn i{font-style:normal;opacity:.85;font-size:.84rem;letter-spacing:.05em}
+.call-btn--gold{background:linear-gradient(135deg,#efc978,var(--gold));color:var(--ink);border:1px solid rgba(255,236,190,.65)}
+.call-btn--green{background:linear-gradient(135deg,#1a6b3c,#0d4223);color:#fff;border:1px solid rgba(255,255,255,.28)}.call-btn--green svg{background:rgba(255,255,255,.16)}
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden;padding:8.5rem 0 0}
 .hero__media{position:absolute;inset:0;z-index:-2}
@@ -100,7 +102,7 @@ body.menu-open{overflow:hidden}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,21,13,.68),rgba(6,21,13,.14) 36%,rgba(6,21,13,.62) 68%,rgba(6,21,13,.96))}
 .eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--gold2);margin:0 0 1.3rem;text-shadow:0 2px 14px rgba(0,0,0,.65);line-height:1.9}
 .hero h1{max-width:12ch;text-shadow:0 4px 34px rgba(0,0,0,.45)}
-.hero .call-grid{margin-top:2.2rem}
+.hero .call-grid{margin-top:1.9rem}
 .stats{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(2.4rem,6vw,4rem);border-top:1px solid var(--line)}
 .stat{padding:1.15rem 1rem 1.35rem 0}
 .stat:nth-child(even){padding-left:1rem;border-left:1px solid var(--line)}
@@ -118,7 +120,8 @@ body.menu-open{overflow:hidden}
 .figure img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3.4;transition:transform 1.2s var(--ease)}
 .figure:hover img{transform:scale(1.045)}
 .figure figcaption{position:absolute;left:1rem;bottom:1rem;background:rgba(6,21,13,.78);backdrop-filter:blur(8px);color:var(--text);font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:.55rem .9rem;border-radius:999px}
-.urdu{font-family:"Noto Nastaliq Urdu",serif;font-weight:600;font-size:clamp(1.7rem,5vw,2.6rem);line-height:2;color:var(--green);margin:1.4rem 0 0}
+.urdu{font-family:"AlQalam Amjad Alvi",serif;font-size:clamp(2.1rem,7.5vw,3.1rem);line-height:1.55;color:#0d5c2e;margin:1.5rem 0 0;text-align:right}
+.hero-urdu{font-family:"AlQalam Amjad Alvi",serif;font-size:clamp(1.42rem,6.1vw,2.5rem);white-space:nowrap;line-height:1.5;color:var(--gold2);margin:1.35rem 0 0;text-align:left;text-shadow:0 2px 18px rgba(0,0,0,.7)}
 .chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.8rem}
 .chip{border:1px solid var(--line-d);border-radius:999px;padding:.5rem 1rem;font-size:.82rem;font-weight:600;color:#33402f;background:rgba(255,255,255,.45)}
 /* plots */
@@ -182,8 +185,8 @@ body.menu-open{overflow:hidden}
 .person h3{font-size:clamp(1.85rem,5.6vw,2.6rem);margin:.65rem 0 .35rem}
 .person .num{font-size:1.22rem;letter-spacing:.05em;color:#e6dfcd}
 .person .note{color:var(--muted);margin:.9rem 0 0;font-size:.97rem;max-width:42ch}
-.person .actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.7rem}
-.person .actions .btn{flex:1 1 auto;padding-inline:1.1rem}
+.person .actions{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-top:1.7rem}.person .actions .btn-ghost{grid-column:1/-1;min-height:48px}
+.person .actions .btn{padding-inline:.8rem;min-height:50px}
 /* faq */
 .faq{margin-top:2.6rem;border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line)}
@@ -229,7 +232,7 @@ footer a:hover{color:var(--gold2)}
 .page-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,21,13,.72),rgba(6,21,13,.34) 45%,rgba(6,21,13,.97))}
 .page-hero h1{font-size:clamp(2.7rem,9.5vw,6.2rem);max-width:14ch}
 .page-hero .lead{color:#d8d2c4;margin-top:1.4rem}
-.page-hero .call-grid{margin-top:2.2rem}
+.page-hero .call-grid{margin-top:1.9rem}
 .card{background:var(--paper2);border:1px solid var(--line-d);border-radius:24px;padding:clamp(1.7rem,5vw,2.6rem)}
 .card h2{font-size:clamp(1.8rem,5.4vw,2.7rem)}
 .card p{color:var(--muted-d);margin:0}
@@ -255,6 +258,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-col
 .recipient input{width:auto;min-height:0;accent-color:var(--green)}
 .recipient label:has(input:checked){border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
 .form-note{font-size:.86rem;color:var(--muted-d);margin:0}
+.gmap{margin:1rem 0 0;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--ink2)}
+.gmap iframe{width:100%;height:380px;border:0;display:block;filter:grayscale(.35) sepia(.18) contrast(1.03)}
+.gmap figcaption{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1rem 1.2rem;color:var(--muted);font-size:.92rem}
+.gmap figcaption b{color:var(--text);font-family:var(--display);font-weight:560}
+.gmap figcaption a{color:var(--gold2);font-weight:700;min-height:48px;display:inline-flex;align-items:center}
+@media(max-width:720px){.gmap iframe{height:300px}.fabs{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.fab{width:52px;height:52px}footer{padding-bottom:calc(7rem + env(safe-area-inset-bottom))}}
+fieldset.recipient-wrap{border:0;margin:0;padding:0;display:grid;gap:.5rem}
+fieldset.recipient-wrap legend{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-d);padding:0;margin-bottom:.5rem}
 /* reveal */
 .js .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .js .reveal.in{opacity:1;transform:none}
@@ -324,6 +335,10 @@ html{scroll-behavior:auto}
 <p>Aitzaz Hassan Shaheed Road, opposite Banoori Town, Peshawar. Plots in Professor Block under the same Hamdan name and licence.</p>
 <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Professor+Block+Aitzaz+Hassan+Shaheed+Road+Peshawar" target="_blank" rel="noopener">Get Directions</a></article>
 </div>
+<figure class="gmap reveal">
+<iframe title="Map of Judge Colony and Hamdan Real Estate Agency Head Office, Peshawar" src="https://maps.google.com/maps?q=Judge%20Colony%2C%20Aitzaz%20Hasan%20Shaheed%20Road%2C%20Regi%20Lalma%2C%20Peshawar&amp;z=14&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+<figcaption><span><b>Head Office</b> · Aitzaz Hasan Shaheed Road, Regi Lalma, Peshawar</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Judge+Colony+Peshawar" target="_blank" rel="noopener">Get Directions</a></figcaption>
+</figure>
 </div>
 </section>
 
@@ -349,14 +364,14 @@ html{scroll-behavior:auto}
 <option selected>Judge Colony</option><option>Professor Block</option><option>Either, please advise</option>
 </select></label>
 </div>
-<label>Send to
+<fieldset class="recipient-wrap"><legend>Send to</legend>
 <span class="recipient">
 <label><input type="radio" name="recipient" value="923051111589" checked> Amjid Khan, MD</label>
 <label><input type="radio" name="recipient" value="923364243243"> Haji Niamat Shah, CEO</label>
-</span></label>
+</span></fieldset>
 <label>Your message
 <textarea id="f-msg" placeholder="Assalamualaikum, I am interested in a plot. Please share availability and details."></textarea></label>
-<button class="btn btn-wa" type="submit" style="width:100%">Send on WhatsApp</button>
+<button class="btn btn-wa" type="submit" id="sendBtn" style="width:100%">Send to Amjid Khan on WhatsApp</button>
 <p class="form-note">Your message opens in WhatsApp, ready for you to review and send.</p>
 </form>
 </div>
@@ -388,7 +403,6 @@ html{scroll-behavior:auto}
 <h2 class="reveal">Prefer to just <em>call?</em></h2>
 <p class="lead reveal">One tap puts you straight through to the CEO or the Managing Director.</p>
 <div style="display:flex;justify-content:center"><div class="call-grid" style="text-align:left">
-<div class="call-grid">
 <a class="call-btn call-btn--gold" href="tel:+923364243243" aria-label="Call Haji Niamat Shah, CEO, on 0336 4243243"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><span><small>Call the CEO</small><b>Haji Niamat Shah</b><i>0336-4243243</i></span></a>
 <a class="call-btn call-btn--green" href="tel:+923051111589" aria-label="Call Amjid Khan, Managing Director, on 0305 1111589"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><span><small>Call the MD</small><b>Amjid Khan</b><i>0305-1111589</i></span></a>
 </div></div></div>
@@ -479,6 +493,9 @@ var vio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInte
 vio.observe(tour);}
 }
 var form=document.getElementById('enquiry');
+var sendBtn=document.getElementById('sendBtn');
+function syncRecipient(){var w=document.querySelector('input[name="recipient"]:checked');if(sendBtn&&w)sendBtn.textContent=w.value==='923364243243'?'Send to Haji Niamat Shah on WhatsApp':'Send to Amjid Khan on WhatsApp';}
+document.querySelectorAll('input[name="recipient"]').forEach(function(r){r.addEventListener('change',syncRecipient)});syncRecipient();
 if(form){form.addEventListener('submit',function(e){
 e.preventDefault();
 var name=document.getElementById('f-name').value.trim();
