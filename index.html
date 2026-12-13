@@ -14,14 +14,18 @@
 <meta name="theme-color" content="#06150d">
 <link rel="icon" href="assets/hamdan-mark.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="assets/colony-gate-dusk.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="assets/fraunces.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fraunces-italic.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/dm-sans.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/alqalam-amjad-alvi.woff2" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"RealEstateAgent","name":"Hamdan Real Estate Agency","description":"Residential plots in Judge Colony and Professor Block, Peshawar. Licence No. 5837.","address":{"@type":"PostalAddress","streetAddress":"Aitzaz Hasan Shaheed Road, Regi Lalma","addressLocality":"Peshawar","addressCountry":"PK"},"telephone":["+92-336-4243243","+92-305-1111589"],"email":"ahmadtalha1993@gmail.com","url":"https://hamdanrealestate.com/"}
 </script>
 <style>
-@font-face{font-family:"AlQalam Amjad Alvi";src:url("assets/alqalam-amjad-alvi.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("assets/fraunces.woff2") format("woff2");font-weight:300 600;font-style:normal;font-display:block}
+@font-face{font-family:"Fraunces";src:url("assets/fraunces-italic.woff2") format("woff2");font-weight:300 600;font-style:italic;font-display:block}
+@font-face{font-family:"DM Sans";src:url("assets/dm-sans.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:block}
+@font-face{font-family:"AlQalam Amjad Alvi";src:url("assets/alqalam-amjad-alvi.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
 :root{color-scheme:dark;--ink:#06150d;--ink2:#0a1f13;--ink3:#10291a;--paper:#f2eee3;--paper2:#faf7ef;--text:#f2eee3;--muted:#b3ab97;--muted-d:#55604f;--gold:#d9a441;--gold2:#e9c26a;--brass:#c6a15b;--green:#17663a;--wa:#1faa55;--line:rgba(242,238,227,.15);--line-d:rgba(10,31,19,.14);--display:"Fraunces",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;--pad:clamp(1.25rem,5vw,4.5rem);--section:clamp(4.5rem,10vw,9rem);--ease:cubic-bezier(.2,.72,.2,1);--radius:18px}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--ink)}
@@ -280,30 +284,26 @@ html{scroll-behavior:auto}
 .js .reveal{opacity:1;transform:none}
 }
 
-/* hero rework: compact, Urdu, right call panel, plots above fold */
-.hero{min-height:0;padding:5.7rem 0 0;align-items:stretch}
+/* hero: headline, Urdu, stats, centered compact call buttons */
+.hero{min-height:0;padding:5.7rem 0 2.2rem;align-items:stretch}
 .hero h1{font-size:clamp(2.5rem,6.2vw,4.6rem)}
 .hero .eyebrow{margin-bottom:.9rem}
-.hero__grid{display:grid;gap:1.4rem;align-items:end}
 .hero-urdu{font-family:"AlQalam Amjad Alvi",serif;font-size:clamp(1.9rem,5.2vw,2.7rem);line-height:1.5;color:var(--gold2);margin:.7rem 0 0;text-align:left;text-shadow:0 2px 20px rgba(0,0,0,.6)}
-.call-panel{background:rgba(6,21,13,.62);border:1px solid rgba(233,194,106,.35);border-radius:18px;padding:1rem;backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.42)}
-.call-panel__label{font-size:.64rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);margin:0 0 .8rem}
-.hero .call-grid{margin-top:0;width:100%;grid-template-columns:1fr;gap:.6rem}
-.hero .call-btn{min-height:58px;padding:.65rem .95rem;border-radius:13px;gap:.8rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 26px rgba(0,0,0,.32)}
-.hero .call-btn b{font-size:.98rem}
-.hero .call-btn i{font-size:.86rem}
-.hero .call-btn small{font-size:.58rem}
-.call-btn__icon{flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(6,21,13,.16)}
-.call-btn--green .call-btn__icon{background:rgba(255,255,255,.16)}
-.hero .stats{margin-top:clamp(2.8rem,5vw,3.8rem);align-items:start}
+.hero .stats{margin-top:clamp(2.2rem,4.5vw,3.2rem);align-items:start}
 .hero .stat{padding:.95rem .9rem 1.15rem 0}
 .hero .stat+.stat{padding-left:1.2rem;border-left:1px solid var(--line)}
 .hero .stat b{font-size:clamp(1.15rem,2.6vw,1.55rem);line-height:1.1;margin-bottom:.35rem;white-space:nowrap}
 .hero .stat span{font-size:.58rem;letter-spacing:.18em;line-height:1.55}
-#plots{padding-top:1.5rem}#plots h2{font-size:clamp(2rem,4.2vw,3.2rem);margin-bottom:.6rem}#plots .kicker{margin-bottom:.9rem}#plots .lead{font-size:1rem}#plots .plot:first-child .reveal,#plots .plot:first-child.reveal{opacity:1;transform:none}
+.hero-calls{display:flex;justify-content:center;gap:.8rem;margin-top:1.9rem;flex-wrap:wrap}
+.hero-calls .call-btn{flex:0 1 300px;min-height:58px;padding:.65rem 1.1rem;border-radius:14px;gap:.8rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(0,0,0,.34)}
+.hero-calls .call-btn b{font-size:.98rem}
+.hero-calls .call-btn i{font-size:.86rem}
+.hero-calls .call-btn small{font-size:.58rem}
+.call-btn__icon{flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(6,21,13,.16)}
+.call-btn--green .call-btn__icon{background:rgba(255,255,255,.16)}
+#plots{padding-top:2rem}#plots h2{font-size:clamp(2rem,4.2vw,3.2rem);margin-bottom:.6rem}#plots .lead{font-size:1rem}#plots .plot:first-child .reveal,#plots .plot:first-child.reveal{opacity:1;transform:none}
 #plots .plots{margin-top:1.2rem;gap:2.6rem}
-@media(min-width:960px){.hero{padding-top:5.7rem}.hero__grid{grid-template-columns:1.15fr .85fr;gap:3rem}.call-panel{justify-self:end;width:min(400px,100%)}}
-@media(max-width:720px){.hero{padding-top:4.7rem}.hero .stats{grid-template-columns:repeat(4,1fr);margin-top:2.3rem}.hero .stat{padding:.8rem .3rem .95rem 0}.hero .stat+.stat{padding-left:.55rem}.hero .stat b{font-size:.95rem}.hero .stat span{font-size:.5rem;letter-spacing:.1em;line-height:1.55}.call-panel__label{margin-bottom:.6rem}.hero h1{font-size:2.3rem}.hero .eyebrow{font-size:.58rem;letter-spacing:.22em;line-height:1.6}.hero-urdu{font-size:1.5rem;margin-top:.5rem;white-space:nowrap}.call-panel{padding:.85rem}.hero .call-btn{min-height:52px;padding:.5rem .8rem}#plots{padding-top:1.6rem}}
+@media(max-width:720px){.hero{padding-top:4.7rem;padding-bottom:1.8rem}.hero .stats{grid-template-columns:repeat(4,1fr);margin-top:2rem}.hero .stat{padding:.8rem .3rem .95rem 0}.hero .stat+.stat{padding-left:.55rem}.hero .stat b{font-size:.95rem}.hero .stat span{font-size:.5rem;letter-spacing:.1em;line-height:1.55}.hero h1{font-size:2.3rem}.hero .eyebrow{font-size:.58rem;letter-spacing:.22em;line-height:1.6}.hero-urdu{font-size:1.5rem;margin-top:.5rem;white-space:nowrap}.hero-calls{flex-direction:column;align-items:center;margin-top:1.5rem}.hero-calls .call-btn{flex:none;width:min(320px,100%);min-height:54px;padding:.55rem .95rem}#plots{padding-top:1.8rem}}
 </style>
 </head>
 <body>
@@ -320,19 +320,10 @@ html{scroll-behavior:auto}
 <section class="hero">
 <div class="hero__media"><img src="assets/colony-gate-dusk.webp" alt="Gated colony entrance at dusk in Peshawar" fetchpriority="high"></div>
 <div class="wrap">
-<div class="hero__grid">
 <div class="hero__main">
 <p class="eyebrow">Licence No. 5837 · Judge Colony &amp; Professor Block, Peshawar</p>
 <h1>Own your place in <em>Judge Colony.</em></h1>
 <p class="hero-urdu" dir="rtl" lang="ur">حمدان رئیل اسٹیٹ ایجنسی</p>
-</div>
-<aside class="call-panel" aria-label="Call Hamdan Real Estate Agency">
-<p class="call-panel__label">Talk to the owners</p>
-<div class="call-grid">
-<a class="call-btn call-btn--gold" href="tel:+923364243243" aria-label="Call Haji Niamat Shah, CEO, on 0336 4243243"><span class="call-btn__icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span><span><small>Call the CEO</small><b>Haji Niamat Shah</b><i>0336-4243243</i></span></a>
-<a class="call-btn call-btn--green" href="tel:+923051111589" aria-label="Call Amjid Khan, Managing Director, on 0305 1111589"><span class="call-btn__icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span><span><small>Call the MD</small><b>Amjid Khan</b><i>0305-1111589</i></span></a>
-</div>
-</aside>
 </div>
 <div class="stats">
 <div class="stat"><b>5837</b><span>Licence No.</span></div>
@@ -340,12 +331,15 @@ html{scroll-behavior:auto}
 <div class="stat"><b>Kanal</b><span>Plots available</span></div>
 <div class="stat"><b>1.5 km</b><span>Phase 3 Chowk &amp; HMC</span></div>
 </div>
+<div class="hero-calls" aria-label="Call Hamdan Real Estate Agency">
+<a class="call-btn call-btn--gold" href="tel:+923364243243" aria-label="Call Haji Niamat Shah, CEO, on 0336 4243243"><span class="call-btn__icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span><span><small>Call the CEO</small><b>Haji Niamat Shah</b><i>0336-4243243</i></span></a>
+<a class="call-btn call-btn--green" href="tel:+923051111589" aria-label="Call Amjid Khan, Managing Director, on 0305 1111589"><span class="call-btn__icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span><span><small>Call the MD</small><b>Amjid Khan</b><i>0305-1111589</i></span></a>
+</div>
 </div>
 </section>
 
 <section id="plots">
 <div class="wrap">
-<p class="kicker">Plot Sizes</p>
 <h2 class="reveal">Choose the ground your <em>future</em> stands on.</h2>
 <p class="lead reveal">Six sizes, one colony. Tell us the size you have in mind and we will show you what is available, on the ground, in person.</p>
 <div class="plots">
