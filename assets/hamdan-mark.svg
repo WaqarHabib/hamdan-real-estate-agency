@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140" role="img" aria-label="Hamdan">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0b3d24"/><stop offset=".55" stop-color="#1d6b40"/><stop offset="1" stop-color="#0b3d24"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#g)">
+    <path d="M58 96V44l14-8v60z"/><path d="M78 96V26l16-10v80z"/>
+    <path d="M100 96V14l18 8v74z"/><path d="M124 96V40l14 8v48z"/><path d="M144 96V58l12 6v32z"/>
+  </g>
+  <g fill="#ffffff" opacity=".85"><rect x="86" y="34" width="3" height="56"/><rect x="108" y="28" width="3" height="62"/></g>
+  <path d="M36 112l34-30 34 30h-12l-22-19-22 19z" fill="#0b3d24"/>
+  <path d="M90 112l30-24 34 24h-13l-21-16-18 16z" fill="#14532d"/>
+  <g fill="#0b3d24"><rect x="62" y="100" width="5" height="5"/><rect x="70" y="100" width="5" height="5"/><rect x="62" y="107" width="5" height="5"/><rect x="70" y="107" width="5" height="5"/></g>
+  <path d="M22 108c26 18 128 20 176 4-34 22-140 24-168 6-8-5-10-8-8-10z" fill="#14532d"/>
+</svg>

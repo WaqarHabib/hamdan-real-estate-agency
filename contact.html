@@ -9,15 +9,15 @@
 <meta property="og:description" content="CEO Haji Niamat Shah 0336-4243243 · MD Amjid Khan 0305-1111589 · Judge Colony, Peshawar · Licence No. 5837">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/office-exterior.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2317424d'/%3E%3Cpath d='M18 46V20h7v10h14V20h7v26h-7V36H25v10z' fill='%23c9a45c'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/hamdan-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Hamdan Real Estate Agency","description":"Real estate agency in Judge Colony, Peshawar. Licence No. 5837.","address":{"@type":"PostalAddress","streetAddress":"Judge Colony","addressLocality":"Peshawar","addressCountry":"PK"},"telephone":["+92-336-4243243","+92-305-1111589"]}
+{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Hamdan Real Estate Agency","description":"Real estate agency in Judge Colony, Peshawar. Licence No. 5837.","address":{"@type":"PostalAddress","streetAddress":"Judge Colony","addressLocality":"Peshawar","addressCountry":"PK"},"telephone":["+92-336-4243243","+92-305-1111589"],"email":"ahmadtalha1993@gmail.com"}
 </script>
 <style>
-:root{--ink:#141210;--brown:#241b16;--teal:#17424d;--teal2:#0f3038;--brass:#c9a45c;--brass2:#e3c98d;--ivory:#f7f2e7;--paper:#fbf8f1;--muted:#6f6558;--line:rgba(20,18,16,.14);--wa:#1faa55}
+:root{--ink:#141210;--brown:#0e2f1e;--teal:#14532d;--teal2:#0b3d24;--brass:#c9a45c;--brass2:#e3c98d;--ivory:#f7f2e7;--paper:#fbf8f1;--muted:#6f6558;--line:rgba(20,18,16,.14);--wa:#1faa55}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -33,7 +33,7 @@ h2{font-size:clamp(30px,4vw,46px)}
 header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(251,248,241,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
 .brand{display:flex;align-items:center;gap:12px}
-.mark{width:42px;height:42px;border-radius:10px;background:var(--teal);display:grid;place-items:center;color:var(--brass);font-family:'Fraunces',serif;font-size:22px;font-weight:600;flex:none}
+.mark-img{width:52px;height:38px;object-fit:contain;flex:none}
 .brand b{font-family:'Fraunces',serif;font-weight:600;font-size:19px;display:block;line-height:1.1}
 .brand span{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 24px;border-radius:999px;font-weight:600;font-size:14.5px;transition:.25s;border:1px solid transparent;cursor:pointer;font-family:'DM Sans',sans-serif}
@@ -42,7 +42,7 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(251,248,241,.9
 .btn-brass{background:var(--brass);color:#241b16}.btn-brass:hover{background:var(--brass2);transform:translateY(-1px)}
 .btn-ghost{border-color:rgba(20,18,16,.3)}.btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
 .btn-wa{background:var(--wa);color:#fff}.btn-wa:hover{filter:brightness(1.07);transform:translateY(-1px)}
-.hero{padding:150px 0 64px;background:linear-gradient(180deg,#f3ecdc,var(--paper))}
+.hero{padding:150px 0 64px;background:linear-gradient(180deg,#eef3e4,var(--paper))}
 .hero h1{margin:16px 0 18px}
 .facts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .fact{background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:13.5px;font-weight:600}
@@ -108,7 +108,7 @@ footer a:hover{color:var(--brass2)}
 .fab span{display:none}
 .fab{padding:16px;border-radius:50%}
 .brand{gap:9px;min-width:0}
-.mark{width:36px;height:36px;font-size:19px}
+.mark-img{width:44px;height:32px}
 .brand b{font-size:15px;white-space:nowrap}
 .brand span{font-size:8.5px;letter-spacing:.18em;white-space:nowrap}
 .nav .btn{display:none}
@@ -121,7 +121,7 @@ footer a:hover{color:var(--brass2)}
 <header>
   <div class="wrap nav">
     <a class="brand" href="/">
-      <span class="mark">H</span>
+      <img class="mark-img" src="assets/hamdan-mark.svg" alt="Hamdan Real Estate Agency logo">
       <span><b>Hamdan Real Estate Agency</b><span>Judge Colony · Peshawar</span></span>
     </a>
     <a class="btn btn-solid" href="/">Back to Home</a>
@@ -134,7 +134,8 @@ footer a:hover{color:var(--brass2)}
     <h1>Talk to us about <em>Judge Colony.</em></h1>
     <p class="lead">Everything you need is on this page. Call or WhatsApp the CEO or the Managing Director directly, save their contact cards, get directions to the main office, or send an enquiry on WhatsApp.</p>
     <div class="facts">
-      <span class="fact"><span>Office</span> Judge Colony, Peshawar</span>
+      <span class="fact"><span>Head Office</span> Aitzaz Hasan Shaheed Road, Regi Lalma, Peshawar</span>
+      <span class="fact"><span>Email</span> ahmadtalha1993@gmail.com</span>
       <span class="fact"><span>Plots</span> 3.5, 5, 6, 7, 10 Marla and Kanal</span>
       <span class="fact"><span>Licence</span> No. 5837</span>
     </div>
@@ -177,7 +178,9 @@ footer a:hover{color:var(--brass2)}
       <ul class="detail">
         <li><span>Agency</span><b>Hamdan Real Estate Agency</b></li>
         <li><span>Licence</span><b>No. 5837</b></li>
-        <li><span>Location</span><b>Judge Colony, Peshawar</b></li>
+        <li><span>Head Office</span><b>Aitzaz Hasan Shaheed Road, Regi Lalma, Peshawar</b></li>
+        <li><span>Professor Block</span><b>Aitzaz Hassan Shaheed Road, opposite Banoori Town, Peshawar</b></li>
+        <li><span>Email</span><b><a href="mailto:ahmadtalha1993@gmail.com">ahmadtalha1993@gmail.com</a></b></li>
         <li><span>Approach</span><b>Off Aitzaz Hassan Road</b></li>
         <li><span>Between</span><b>Main Nasir Bagh Road and Main University Road, Hayatabad</b></li>
         <li><span>Nearby</span><b>Phase 3 Chowk and HMC, about 1.5 km</b></li>
@@ -238,7 +241,7 @@ footer a:hover{color:var(--brass2)}
   <div class="wrap foot">
     <div>
       <b>Hamdan Real Estate Agency</b>
-      <p>Main Office, Judge Colony, Peshawar<br>Licence No. 5837</p>
+      <p>Head Office: Aitzaz Hasan Shaheed Road, Regi Lalma, Peshawar<br>Licence No. 5837<br><a href="mailto:ahmadtalha1993@gmail.com">ahmadtalha1993@gmail.com</a></p>
     </div>
     <div>
       <p>CEO: Haji Niamat Shah<br><a href="tel:+923364243243">0336-4243243</a></p>
