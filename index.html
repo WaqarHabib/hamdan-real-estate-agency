@@ -175,6 +175,12 @@ body.menu-open{overflow:hidden}
 .map img{width:100%;aspect-ratio:4/3.2;object-fit:cover}
 .map figcaption{padding:1rem 1.2rem;font-size:.9rem;color:var(--muted-d);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
 .map figcaption a{color:var(--green);font-weight:700;min-height:48px;display:inline-flex;align-items:center}
+.gmap{margin:2.5rem 0 0;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--ink2)}
+.gmap iframe{width:100%;height:380px;border:0;display:block;filter:grayscale(.35) sepia(.18) contrast(1.03)}
+.gmap figcaption{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1rem 1.2rem;color:var(--muted);font-size:.92rem}
+.gmap figcaption b{color:var(--text);font-family:var(--display);font-weight:560}
+.gmap figcaption a{color:var(--gold2);font-weight:700;min-height:48px;display:inline-flex;align-items:center}
+@media(max-width:720px){.gmap iframe{height:300px}}
 /* people */
 .people{display:grid;gap:1rem;margin-top:clamp(2.4rem,6vw,3.5rem)}
 @media(min-width:860px){.people{grid-template-columns:1fr 1fr}}
@@ -421,6 +427,10 @@ html{scroll-behavior:auto}
 <figcaption><span>The Judge Colony map. Tap to view full size.</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Judge+Colony+Peshawar" target="_blank" rel="noopener">Open in Google Maps</a></figcaption>
 </figure>
 </div>
+<figure class="gmap reveal">
+<iframe title="Map of Judge Colony and Hamdan Real Estate Agency Head Office, Peshawar" src="https://maps.google.com/maps?q=Judge%20Colony%2C%20Aitzaz%20Hasan%20Shaheed%20Road%2C%20Regi%20Lalma%2C%20Peshawar&amp;z=14&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+<figcaption><span><b>Head Office</b> · Aitzaz Hasan Shaheed Road, Regi Lalma, Peshawar</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Judge+Colony+Peshawar" target="_blank" rel="noopener">Get Directions</a></figcaption>
+</figure>
 </div>
 </section>
 
