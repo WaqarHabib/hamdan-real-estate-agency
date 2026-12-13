@@ -84,17 +84,17 @@ body.menu-open{overflow:hidden}
 .btn-ghost:hover{background:rgba(242,238,227,.1)}
 .light .btn-ghost{border-color:rgba(10,31,19,.35);color:#122016}
 .light .btn-ghost:hover{background:rgba(10,31,19,.06)}
-.call-grid{display:grid;gap:.65rem;width:min(640px,100%)}
+.call-grid{display:grid;gap:.75rem;width:min(680px,100%)}
 @media(min-width:720px){.call-grid{grid-template-columns:1fr 1fr}}
-.call-btn{display:flex;align-items:center;gap:.85rem;min-height:60px;padding:.72rem 1.05rem;border-radius:14px;transition:transform .3s,box-shadow .3s;box-shadow:0 10px 26px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.35)}
+.call-btn{display:flex;align-items:center;gap:1rem;min-height:76px;padding:1rem 1.25rem;border-radius:16px;transition:transform .3s;box-shadow:0 18px 42px rgba(0,0,0,.38)}
 .call-btn:hover{transform:translateY(-2px)}
-.call-btn svg{flex:none;width:36px;height:36px;padding:9px;box-sizing:border-box;border-radius:50%;background:rgba(6,21,13,.14)}
-.call-btn span{display:flex;flex-direction:column;line-height:1.28;min-width:0;flex:1}
-.call-btn small{font-size:.58rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;opacity:.75}
-.call-btn b{font-size:.99rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.call-btn i{font-style:normal;opacity:.85;font-size:.84rem;letter-spacing:.05em}
-.call-btn--gold{background:linear-gradient(135deg,#efc978,var(--gold));color:var(--ink);border:1px solid rgba(255,236,190,.65)}
-.call-btn--green{background:linear-gradient(135deg,#1a6b3c,#0d4223);color:#fff;border:1px solid rgba(255,255,255,.28)}.call-btn--green svg{background:rgba(255,255,255,.16)}
+.call-btn svg{flex:none}
+.call-btn span{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.call-btn small{font-size:.64rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;opacity:.78}
+.call-btn b{font-size:1.06rem;white-space:nowrap}
+.call-btn i{font-style:normal;opacity:.88;font-size:.92rem;letter-spacing:.04em}
+.call-btn--gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--ink)}
+.call-btn--green{background:linear-gradient(135deg,#1d7a43,#0f4a27);color:#fff;border:1px solid rgba(255,255,255,.22)}
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden;padding:8.5rem 0 0}
 .hero__media{position:absolute;inset:0;z-index:-2}
@@ -102,7 +102,7 @@ body.menu-open{overflow:hidden}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,21,13,.68),rgba(6,21,13,.14) 36%,rgba(6,21,13,.62) 68%,rgba(6,21,13,.96))}
 .eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--gold2);margin:0 0 1.3rem;text-shadow:0 2px 14px rgba(0,0,0,.65);line-height:1.9}
 .hero h1{max-width:12ch;text-shadow:0 4px 34px rgba(0,0,0,.45)}
-.hero .call-grid{margin-top:1.9rem}
+.hero .call-grid{margin-top:2.2rem}
 .stats{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(2.4rem,6vw,4rem);border-top:1px solid var(--line)}
 .stat{padding:1.15rem 1rem 1.35rem 0}
 .stat:nth-child(even){padding-left:1rem;border-left:1px solid var(--line)}
@@ -121,7 +121,6 @@ body.menu-open{overflow:hidden}
 .figure:hover img{transform:scale(1.045)}
 .figure figcaption{position:absolute;left:1rem;bottom:1rem;background:rgba(6,21,13,.78);backdrop-filter:blur(8px);color:var(--text);font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:.55rem .9rem;border-radius:999px}
 .urdu{font-family:"AlQalam Amjad Alvi",serif;font-size:clamp(2.1rem,7.5vw,3.1rem);line-height:1.55;color:#0d5c2e;margin:1.5rem 0 0;text-align:right}
-.hero-urdu{font-family:"AlQalam Amjad Alvi",serif;font-size:clamp(1.42rem,6.1vw,2.5rem);white-space:nowrap;line-height:1.5;color:var(--gold2);margin:1.35rem 0 0;text-align:left;text-shadow:0 2px 18px rgba(0,0,0,.7)}
 .chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.8rem}
 .chip{border:1px solid var(--line-d);border-radius:999px;padding:.5rem 1rem;font-size:.82rem;font-weight:600;color:#33402f;background:rgba(255,255,255,.45)}
 /* plots */
@@ -303,7 +302,6 @@ html{scroll-behavior:auto}
 <a class="call-btn call-btn--gold" href="tel:+923364243243" aria-label="Call Haji Niamat Shah, CEO, on 0336 4243243"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><span><small>Call the CEO</small><b>Haji Niamat Shah</b><i>0336-4243243</i></span></a>
 <a class="call-btn call-btn--green" href="tel:+923051111589" aria-label="Call Amjid Khan, Managing Director, on 0305 1111589"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><span><small>Call the MD</small><b>Amjid Khan</b><i>0305-1111589</i></span></a>
 </div>
-<p class="hero-urdu" dir="rtl" lang="ur">حمدان رئیل اسٹیٹ ایجنسی</p>
 <div class="stats">
 <div class="stat"><b>5837</b><span>Licence No.</span></div>
 <div class="stat"><b>3.5 to 10</b><span>Marla plots</span></div>
