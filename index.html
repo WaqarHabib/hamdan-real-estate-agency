@@ -120,7 +120,7 @@ body.menu-open{overflow:hidden}
 .figure img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3.4;transition:transform 1.2s var(--ease)}
 .figure:hover img{transform:scale(1.045)}
 .figure figcaption{position:absolute;left:1rem;bottom:1rem;background:rgba(6,21,13,.78);backdrop-filter:blur(8px);color:var(--text);font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:.55rem .9rem;border-radius:999px}
-.urdu{font-family:"AlQalam Amjad Alvi",serif;font-size:clamp(2.1rem,7.5vw,3.1rem);line-height:1.55;color:#0d5c2e;margin:1.5rem 0 0;text-align:right}
+.urdu{font-family:"AlQalam Amjad Alvi",serif;font-size:clamp(1.45rem,6.2vw,2.6rem);line-height:1.45;color:#0d5c2e;margin:.35rem 0 .9rem;text-align:right;white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.8rem}
 .chip{border:1px solid var(--line-d);border-radius:999px;padding:.5rem 1rem;font-size:.82rem;font-weight:600;color:#33402f;background:rgba(255,255,255,.45)}
 /* plots */
@@ -340,7 +340,6 @@ html{scroll-behavior:auto}
 </div>
 </div>
 </section>
-<div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
 
 <section id="plots">
 <div class="wrap">
@@ -372,15 +371,16 @@ html{scroll-behavior:auto}
 </div>
 </div>
 </section>
+<div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
 <section class="light">
 <div class="wrap">
 <p class="kicker">The Agency</p>
 <div class="split">
 <div class="reveal">
 <h2>A plot is more than land. It is where a family <em>begins.</em></h2>
+<p class="urdu" dir="rtl" lang="ur">حمدان رئیل اسٹیٹ ایجنسی</p>
 <p class="lead">Hamdan Real Estate Agency serves Judge Colony and Professor Block from inside the colony itself. The people advising you know every block, every street and every approach road, because this is the ground they work on every day.</p>
 <p class="lead" style="margin-top:1rem">From a first 3.5 marla plot to a full kanal, you deal directly with the CEO and the Managing Director. No call centres, no middlemen, no confusion.</p>
-<p class="urdu" dir="rtl" lang="ur">حمدان رئیل اسٹیٹ ایجنسی</p>
 <div class="chips"><span class="chip">Licence No. 5837</span><span class="chip">Judge Colony</span><span class="chip">Professor Block</span><span class="chip">Direct from the owners</span></div>
 </div>
 <figure class="figure reveal"><img src="assets/colony-aerial.webp" alt="Aerial view of a planned residential colony in Peshawar at golden hour" loading="lazy"><figcaption>Judge Colony, Peshawar</figcaption></figure>
